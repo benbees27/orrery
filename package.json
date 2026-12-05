@@ -1,0 +1,12 @@
+{
+  "name": "orrery",
+  "version": "1.0.0",
+  "description": "A gravity sandbox: throw planets, watch orbits, and see energy and angular momentum stay put.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 8814 --bind 127.0.0.1"
+  },
+  "license": "MIT"
+}
