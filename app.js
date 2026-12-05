@@ -108,7 +108,7 @@ function frame(now) {
   const real = Math.min(0.05, (now - last) / 1000);
   last = now;
   if (playing && !drag) {
-    const r = advance(sim, real * preset.rate * speeds[$('speed').value], { maxDt: preset.maxDt, eta: 0.02, maxSteps: 6000 });
+    const r = advance(sim, real * preset.rate * speeds[$('speed').value], { maxDt: preset.maxDt, eta: preset.eta ?? 0.02, maxSteps: 6000 });
     if (r.merged.length) { maxMass = Math.max(maxMass, ...sim.bodies.map((b) => b.m)); rebase(); }
     const c = centreOfMass(sim);
     for (const b of sim.bodies) {

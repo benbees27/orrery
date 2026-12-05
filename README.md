@@ -12,7 +12,7 @@ No build step, no dependencies.
 - **Sun and planets**: four planets on circular orbits; the inner ones lap the outer ones, as Kepler's third law says.
 - **Binary star**: two stars orbiting each other with a planet circling both.
 - **Trojans**: a sun, a Jupiter, and asteroids at the Lagrange points 60° ahead and behind it. They drift around those points but stay.
-- **Pythagorean**: masses 3, 4 and 5 let go at rest on a 3-4-5 triangle (Burrau, 1913). After a long chaotic dance, two leave as a pair and the third leaves the other way.
+- **Pythagorean**: masses 3, 4 and 5 let go at rest on a 3-4-5 triangle (Burrau, 1913). Exact calculations (Szebehely and Peters, 1967) show a long chaotic dance ending near t = 60, with 4 and 5 leaving as a pair and 3 thrown the other way. Its closest passes are too close for a second-order method like orrery's to follow exactly: orrery's setting for this system happens to reach that ending, but finer or coarser steps can end differently. That sensitivity is the chaos.
 - **Your own**: a single sun to throw things at.
 
 ## Controls
@@ -22,7 +22,7 @@ No build step, no dependencies.
 - **Space** pauses, **R** resets the system, **T** turns trails on and off.
 - **Merge on contact** joins bodies that touch into one, keeping their mass and momentum.
 
-The top-right corner shows how far the total energy and angular momentum have drifted since the last time a body was added or merged. They should stay close to zero; a close pass in the Pythagorean system is where you'll see the energy wobble most.
+The top-right corner shows how far the total energy and angular momentum have drifted since the last time a body was added or merged. They should stay close to zero: about 10⁻⁷ or less for the calm systems. The Pythagorean system's close passes are where the energy moves most, ending around 10⁻⁴.
 
 ## How it works
 

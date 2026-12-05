@@ -115,7 +115,8 @@ export function centre(bodies) {
 
 // ---------- presets ----------
 // view: half the visible width in world units; rate: simulated time per real second;
-// throw: velocity given per world unit dragged; radius: body radius per cube root of mass
+// throw: velocity given per world unit dragged; radius: body radius per cube root of mass;
+// eta: step length as a fraction of the closest pair's time scale (default 0.02)
 const circular = (M, r) => Math.sqrt(G * M / r);
 export const FIGURE_EIGHT_PERIOD = 6.32591398;
 
@@ -171,8 +172,8 @@ export const PRESETS = {
   },
   pythagorean: {
     name: 'Pythagorean',
-    about: 'Masses 3, 4 and 5 let go at rest on the corners of a 3-4-5 triangle (Burrau, 1913). Close passes throw them around until, near t = 60, two leave as a pair and the third leaves the other way. It is chaotic: the step size changes the details.',
-    rate: 3, view: 5, maxDt: 0.001, throw: 1, radius: 0, merge: false,
+    about: 'Masses 3, 4 and 5 let go at rest on the corners of a 3-4-5 triangle (Burrau, 1913). Exact calculations show 4 and 5 leaving as a pair near t = 60 while 3 is thrown the other way. The close passes are so close that a simple method like this one cannot follow them exactly, and tiny differences change the ending: that is chaos.',
+    rate: 3, view: 5, maxDt: 0.001, eta: 0.005, throw: 1, radius: 0, merge: false,
     bodies: () => [
       { name: '3', m: 3, x: 1, y: 3 },
       { name: '4', m: 4, x: -2, y: -1 },
